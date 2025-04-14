@@ -1,4 +1,4 @@
-<!-- Please do not change this logo with link -->
+<!-- MPAE-19436 Please do not change this logo with link -->
 
 <a target="_blank" href="https://www.microchip.com/" id="top-of-page">
    <picture>
@@ -8,9 +8,15 @@
    </picture>
 </a>
 
-# Update the title for pic18f57q43-i2c-io-expander1-leds-callbacks-printf here
+# PIC18F57Q43 I2C_Host Example Component for CNano Explorer: I/O Expander 1 LEDs (Callbacks, Printf)
 
 <!-- This is where the introduction to the example goes, including mentioning the peripherals used -->
+
+When running the application, using the MPLAB Data Visualizer, you should see something similar to the following: 
+![alt text](images/pic18f57q43-i2c-io-expander1-leds-callbacks-printf.png)
+
+The following is the required MCC Melody configuration: 
+![alt text](images/pic18f57q43-i2c-io-expander1-leds-callbacks-printf_configuration.png)
 
 ## Related Documentation
 
