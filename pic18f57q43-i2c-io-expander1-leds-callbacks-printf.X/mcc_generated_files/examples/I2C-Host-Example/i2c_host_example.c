@@ -51,6 +51,11 @@
 #define DATALENGTH                  2
 #define I2C_ERROR_NONE              0
 
+uint8_t MCP23008_write(uint8_t address, uint8_t reg, uint8_t data);
+void to_binary(uint8_t num, char *str);
+void TIMER_Callback_100ms(void);
+void TIMER_Callback_1s(void);
+
 // TODO: Replace TimerX with number of Timer chosen as dependency. 
 //       Matches name of const struct TIMER_INTERFACE, from MCC Generated Files > timer > tmrx.c  
 static const struct TIMER_INTERFACE *Timer = &TimerX;  
@@ -60,20 +65,19 @@ static const struct TIMER_INTERFACE *Timer = &TimerX;
 #define LED_100_MS (MS_TO_TICKS(100UL))           
 #define LED_1000_MS (MS_TO_TICKS(1000UL))
 
-uint8_t errorState = I2C_ERROR_NONE;
-uint8_t *data;
-uint8_t *data_length;
-uint8_t pins = 0; 
-uint8_t pins_inverted = 0; 
-char binaryStr[9]; // 8 bits + null terminator
+static i2c_host_error_t errorState = I2C_ERROR_NONE;
+static uint8_t *data;
+static uint8_t *data_length;
+static uint8_t pins = 0; 
+static uint8_t pins_inverted = 0; 
+static char binaryStr[9]; // 8 bits + null terminator
 static volatile bool incrementLEDs = false;
 static volatile bool updateLEDs = false;
 
 uint8_t MCP23008_write(uint8_t address, uint8_t reg, uint8_t data)
 {
-    uint8_t errorState = I2C_ERROR_NONE;
     size_t txLength = 2;
-    uint8_t txBuffer[2] = {};
+    uint8_t txBuffer[2] = {0};
 
     txBuffer[0] = reg;
     txBuffer[1] = data;
@@ -90,8 +94,8 @@ uint8_t MCP23008_write(uint8_t address, uint8_t reg, uint8_t data)
 // Function to convert a number to a binary string
 void to_binary(uint8_t num, char *str) 
 {
-    for (int i = 7; i >= 0; i--) {
-        str[7 - i] = (num & (1 << i)) ? '1' : '0';
+    for (uint8_t i = 0U; i < 8U; i++) {
+        str[7U - i] = ((num & (uint8_t)(1U << (7U - i))) != 0U) ? '1' : '0';
     }
     str[8] = '\0'; // Null-terminate the string
 }
@@ -119,8 +123,8 @@ int main(void)
     SYSTEM_Initialize();
     INTERRUPT_GlobalInterruptEnable();
     Timer->TimeoutCallbackRegister(TIMER_Callback_100ms);
-    printf("Example: 2. I2C IO Expander 1 - LEDs, Implementation: Interrupts with callbacks, Visualization: Printf\r\n");
-    printf("Note: LEDs assumed to be active LOW \r\n");
+    (int) printf("Example: 2. I2C IO Expander 1 - LEDs, Implementation: Interrupts with callbacks, Visualization: Printf\r\n");
+    (int) printf("Note: LEDs assumed to be active LOW \r\n");
 
     errorState = MCP23008_write(MCP23008_1_I2C_ADDRESS, MCP23008_REG_ADDR_IODIR, PINS_DIGITAL_OUTPUT);
    
@@ -128,20 +132,20 @@ int main(void)
     {
         if(incrementLEDs)
         {
-            if (pins < 64)
+            if (pins < 64U)
             {
                 pins_inverted = ~(pins << 2); 
                 errorState = MCP23008_write(MCP23008_1_I2C_ADDRESS, MCP23008_REG_ADDR_GPIO, pins_inverted); 
                 
                 to_binary(pins_inverted, binaryStr);
-                printf("LED state: 0x%02X 0b%s\n", pins_inverted, binaryStr);
+                (int) printf("LED state: 0x%02X 0b%s\n", pins_inverted, binaryStr);
                 pins++;
                 incrementLEDs = false; 
             }
             else
             {
-                printf("\r\n");
-                pins = 0xFF;  // Turn off active LOW LEDs
+                (int) printf("\r\n");
+                pins = (uint8_t) 0xFF;  // Turn off active LOW LEDs
                 errorState = MCP23008_write(MCP23008_1_I2C_ADDRESS, MCP23008_REG_ADDR_GPIO, pins); 
                 Timer->Stop();
                 Timer->PeriodSet(LED_1000_MS);                      // Change timer period to 1s
@@ -155,7 +159,7 @@ int main(void)
             errorState = MCP23008_write(MCP23008_1_I2C_ADDRESS, MCP23008_REG_ADDR_GPIO, pins); 
             
             to_binary(pins, binaryStr);
-            printf("LED state: 0x%02X 0b%s\n", pins_inverted, binaryStr);
+            (int) printf("LED state: 0x%02X 0b%s\n", pins_inverted, binaryStr);
             pins = ~pins;   // Toggle LEDs  
             updateLEDs = false; 
         } 

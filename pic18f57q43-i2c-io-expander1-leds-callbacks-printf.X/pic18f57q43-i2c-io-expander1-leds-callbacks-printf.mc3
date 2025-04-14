@@ -157,7 +157,7 @@
       </entry>
       <entry>
          <file>mcc_generated_files\examples\I2C-Host-Example\i2c_host_example.c</file>
-         <hash>26d5e62e6f7c2841cf97b4b4114e61236c014594eb0c07d9fa1f53e499c64ae0</hash>
+         <hash>1dd9f9008994a2f79699e5549854fc0c45aada718686dc76a10be2de4b3167d6</hash>
       </entry>
       <entry>
          <file>mcc_generated_files\i2c_host\i2c1.h</file>
