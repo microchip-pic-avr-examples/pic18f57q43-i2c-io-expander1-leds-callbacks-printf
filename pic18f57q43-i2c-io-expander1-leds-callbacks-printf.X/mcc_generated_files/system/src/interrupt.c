@@ -80,7 +80,11 @@ void  INTERRUPT_Initialize (void)
 void __interrupt() INTERRUPT_InterruptManager (void)
 {
     // interrupt handler
-    if(PIE7bits.I2C1EIE == 1 && PIR7bits.I2C1EIF == 1)
+    if(PIE3bits.TMR1IE == 1 && PIR3bits.TMR1IF == 1)
+    {
+        TMR1_OverflowISR();
+    }
+    else if(PIE7bits.I2C1EIE == 1 && PIR7bits.I2C1EIF == 1)
     {
         I2C1_ERROR_ISR();
     }
@@ -95,10 +99,6 @@ void __interrupt() INTERRUPT_InterruptManager (void)
     else if(PIE7bits.I2C1TXIE == 1 && PIR7bits.I2C1TXIF == 1)
     {
         I2C1_TX_ISR();
-    }
-    else if(PIE3bits.TMR1IE == 1 && PIR3bits.TMR1IF == 1)
-    {
-        TMR1_OverflowISR();
     }
     else if(PIE4bits.U1TXIE == 1 && PIR4bits.U1TXIF == 1)
     {
