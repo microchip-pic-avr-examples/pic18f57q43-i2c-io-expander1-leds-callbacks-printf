@@ -2,7 +2,7 @@
 
 manifest_file_version: 1.0.0
 project: pic18f57q43-i2c-io-expander1-leds-callbacks-printf
-creation_date: 2025-10-17T07:13:03.555+02:00[Europe/Berlin]
+creation_date: 2025-10-17T10:47:49.821+02:00[Europe/Berlin]
 operating_system: Windows 11
 mcc_mode: IDE
 mcc_mode_version: v6.25

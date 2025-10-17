@@ -28,6 +28,7 @@ When running the application using the [MPLAB® Data Visualizer](https://www.mic
 The image below outlines the complete MPLAB Code Configurator (MCC) Melody configuration, including all the selected tasks implemented in this example, as seen in the MCC Melody Builder.
 ![alt text](images/pic18f57q43-i2c-io-expander1-leds-callbacks-printf_configuration.png)
 
+![alt text](images/pic18f57q43-i2c-io-expander1-leds-callbacks-printf_configuration_pins.png)
 
 ## MCC Melody Example Components
 Example Components are a tight integration of learning material directly into MCC. This allows users to conveniently place the configuration instructions side-by-side to the components they are configuring. For more information, refer to the [MCC Melody Example Components](https://onlinedocs.microchip.com/v2/keyword-lookup?keyword=MCC.MELODY.EXAMPLES&version=latest&redirect=true) introduction. 
